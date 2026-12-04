@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffe4ec" />
+  <title>Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="world-decor" aria-hidden="true"><div class="bunting"></div><div class="balloons"></div><div class="stars"></div></div>
+  <main>
+    <section id="login" class="screen active" aria-labelledby="login-title">
+      <form id="login-form" class="login-card" novalidate>
+        <span class="card-sparkle">✦</span><div class="login-heart">♥</div>
+        <h1 id="login-title">A little birthday secret</h1>
+        <label for="name">Name as per your love&nbsp; calls you:</label>
+        <input id="name" name="name" type="text" autocomplete="off" />
+        <label for="date">Arrival Date:</label>
+        <input id="date" name="date" type="text" placeholder="DD/MM/YYYY" inputmode="numeric" autocomplete="off" />
+        <p id="login-error" class="form-error" aria-live="polite"></p>
+        <button class="button" type="submit">Login</button>
+      </form>
+    </section>
+
+    <section id="page1" class="screen" aria-labelledby="welcome-title">
+      <div class="page-intro"><div class="popper" aria-hidden="true">🎉</div><h2 id="welcome-title" class="display shimmer">Welcome Birthday Girl</h2><p class="tiny-sparkle">✦ ✧ ✦</p></div>
+      <div class="envelope-zone"><p class="envelope-hint">Tap the envelope 💌</p><button id="envelope" class="envelope" aria-label="Open your letter"><span class="flap"></span><span class="letter-peek"></span><span class="seal">♥</span></button></div>
+      <div class="page1-bottom"><button id="surprise-btn" class="button hidden">Surprise <span>✦</span></button></div>
+    </section>
+
+    <section id="page2" class="screen" aria-labelledby="video-title">
+      <div class="content-wrap video-page"><h2 id="video-title" class="script-title">A little surprise for you 💖</h2>
+        <div class="video-frame video-player" id="video-player">
+          <video id="surprise-video" playsinline preload="metadata"></video>
+          <div id="video-fallback" class="video-fallback" hidden><span>🎬</span><p>Your surprise video will play here 🎬</p><button id="fallback-continue" class="text-button">Continue</button></div>
+          <button id="play-overlay" class="play-overlay" hidden aria-label="Play video">▶</button>
+          <div class="video-center-controls" aria-label="Playback controls">
+            <button id="video-skip-back" class="video-round-control" type="button" aria-label="Back 10 seconds">↶<small>10</small></button>
+            <button id="video-play" class="video-round-control video-play-control" type="button" aria-label="Play">▶</button>
+            <button id="video-skip-forward" class="video-round-control" type="button" aria-label="Forward 10 seconds">↷<small>10</small></button>
+          </div>
+          <div class="video-controls" aria-label="Video controls">
+            <div class="video-progress-row">
+              <span id="video-current-time" class="video-time">0:00</span>
+              <input id="video-progress" class="video-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+              <span id="video-duration" class="video-time">0:00</span>
+            </div>
+            <div class="video-actions">
+              <button id="video-mute" class="video-control" type="button" aria-label="Mute">🔊</button>
+              <input id="video-volume" class="video-volume" type="range" min="0" max="1" value="1" step="0.05" aria-label="Volume" />
+              <select id="video-speed" class="video-speed" aria-label="Playback speed">
+                <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+              </select>
+              <button id="video-fullscreen" class="video-control" type="button" aria-label="Fullscreen">⛶</button>
+            </div>
+          </div>
+        </div>
+        <button id="unmute-btn" class="button compact" hidden>Tap to unmute</button>
+        <div id="video-next" class="video-next hidden"><p class="scroll-hint">Scroll down ↓</p><button id="to-gallery" class="button">See what he loves in you</button></div>
+      </div>
+    </section>
+
+    <section id="page3" class="screen" aria-labelledby="unique-title">
+      <div class="gallery-header"><h2 id="unique-title" class="display shimmer">Why are you so Unique?</h2><p>Loved by everyone including 'ME'!</p></div>
+      <div id="polaroid-gallery" class="gallery"></div>
+      <div class="gallery-end"><p>If you like this, Please:</p><button id="love-btn" class="button">Say I Love you Plzzzzz</button></div>
+    </section>
+
+    <section id="page4" class="screen" aria-labelledby="end-title">
+      <div class="final-content"><p id="end-title" class="final-kicker">we are at the end but your day is getting started!</p><h2 class="display final-title shimmer">Happy Birthday Likiii</h2><p class="final-body">Wish you Happy birthday and you be blessed with all the love, luck, happiness and all good fortunes in the whole universe!</p><button id="love-you" class="love-you" aria-label="Send more love">Love You <span>♥</span></button><button id="rewind-btn" class="button rewind-button" type="button">Rewind ↺</button></div>
+    </section>
+  </main>
+  <div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop"></div><button class="modal-close" type="button" aria-label="Close">✕ <span>Close</span></button><div id="modal-content" class="modal-content" role="dialog" aria-modal="true"></div></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <script src="js/content.js"></script><script src="js/app.js"></script>
+</body>
+</html>
